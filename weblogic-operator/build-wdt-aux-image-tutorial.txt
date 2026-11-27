@@ -7,7 +7,7 @@ curl -m 120 -fL https://github.com/oracle/weblogic-deploy-tooling/releases/lates
 curl -m 120 -fL https://github.com/oracle/weblogic-image-tool/releases/latest/download/imagetool.zip -o /data/weblogic/tools/imagetool.zip
 unzip imagetool.zip 
 ./imagetool/bin/imagetool.sh cache deleteEntry --key wdt_latest
-./imagetool/bin/imagetool.sh cache addInstaller   --type wdt   --version latest --path /data/weblogic/tools/weblogic-deploy.zip 
+./imagetool/bin/imagetool.sh cache addInstaller --type wdt --version latest --path /data/weblogic/tools/weblogic-deploy.zip 
 
 
 ## Download the sample application
@@ -19,11 +19,15 @@ curl -m 120 -fL https://raw.githubusercontent.com/oracle/weblogic-kubernetes-ope
 ## Test editing some parts of the app
 vi ../models/archive/wlsdeploy/applications/quickstart/index.jsp 
 
+## Compile the java app into jar file
 jar cvf /data/weblogic/models/archive.zip -C /data/weblogic/models/archive/ wlsdeploy
+
+## Edit weblogic domain model properties
 vi ../models/model.yaml 
 vi ../models/model.properties 
 
 ## Build the AUX image and push to registry
 /data/weblogic/tools/imagetool/bin/imagetool.sh createAuxImage --tag docker.io/geraldapm/ngeteh-gpmsystem-aux-image:v1 --wdtModel /data/weblogic/models/model.yaml --wdtVariables /data/weblogic/models/model.properties --wdtArchive /data/weblogic/models/archive.zip 
 
+## Push to registry
 podman push docker.io/geraldapm/ngeteh-gpmsystem-aux-image:v1
