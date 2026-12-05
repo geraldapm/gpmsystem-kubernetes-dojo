@@ -16,29 +16,29 @@ master:
   replicas: 3
   data:
     type: "hostPath"
-    hostPathPrefix: /var/mnt/seaweedfs
+    hostPathPrefix: /var/lib/seaweedfs
   logs:
     type: "hostPath"
-    hostPathPrefix: /var/mnt/seaweedfs
+    hostPathPrefix: /var/lib/seaweedfs
 
 volume:
   replicas: 3               # at least 1 + the sum of the replication digits
   logs:
     type: "hostPath"
-    hostPathPrefix: /var/mnt/seaweedfs
+    hostPathPrefix: /var/lib/seaweedfs
   dataDirs:
     - name: data1
       type: "hostPath"
-      hostPathPrefix: /var/mnt/seaweedfs
+      hostPathPrefix: /var/lib/seaweedfs
       maxVolumes: 0           # size the volume count from the disk
 
 filer:
   replicas: 2
   data:
     type: "hostPath"
-    hostPathPrefix: /var/mnt/seaweedfs
+    hostPathPrefix: /var/lib/seaweedfs
   logs:
     type: "hostPath"
-    hostPathPrefix: /var/mnt/seaweedfs
+    hostPathPrefix: /var/lib/seaweedfs
 s3:
   enabled: false
