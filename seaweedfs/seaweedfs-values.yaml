@@ -1,0 +1,44 @@
+### This seaweedfs installation is intended to use only the RWX volume feature for weblogic Domain on PV cluster.
+
+# helm repo add seaweedfs https://seaweedfs.github.io/seaweedfs/hel
+# helm install seaweedfs seaweedfs/seaweedfs -n seaweedfs --create-namespace -f seaweedfs/seaweedfs-values.yaml 
+# kubectl label namespace seaweedfs \
+#   pod-security.kubernetes.io/enforce=privileged \
+#   pod-security.kubernetes.io/audit=privileged \
+#   pod-security.kubernetes.io/warn=privileged
+
+global:
+  seaweedfs:
+    enableReplication: true
+    replicationPlacement: "001"   # one extra copy on another server; "002" for two
+
+master:
+  replicas: 3
+  data:
+    type: "hostPath"
+    hostPathPrefix: /var/mnt/seaweedfs
+  logs:
+    type: "hostPath"
+    hostPathPrefix: /var/mnt/seaweedfs
+
+volume:
+  replicas: 3               # at least 1 + the sum of the replication digits
+  logs:
+    type: "hostPath"
+    hostPathPrefix: /var/mnt/seaweedfs
+  dataDirs:
+    - name: data1
+      type: "hostPath"
+      hostPathPrefix: /var/mnt/seaweedfs
+      maxVolumes: 0           # size the volume count from the disk
+
+filer:
+  replicas: 2
+  data:
+    type: "hostPath"
+    hostPathPrefix: /var/mnt/seaweedfs
+  logs:
+    type: "hostPath"
+    hostPathPrefix: /var/mnt/seaweedfs
+s3:
+  enabled: false
