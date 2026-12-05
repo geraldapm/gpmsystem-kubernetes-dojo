@@ -25,6 +25,11 @@ helm install weblogic-operator weblogic-operator/weblogic-operator \
 kubectl apply -f weblogic-operator/weblogic-gateway.yaml
 ```
 
+- Label your node to be worker node
+```bash
+kubectl label node <NODENAME> node-role.kubernetes.io/worker=
+```
+
 ## Quick Start: Model in Image Mode
 
 ### Creating Example Weblogic Domain
