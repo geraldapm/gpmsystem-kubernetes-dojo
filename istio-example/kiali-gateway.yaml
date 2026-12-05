@@ -1,3 +1,7 @@
+### Deploy kiali samples
+
+# kubectl apply -f https://raw.githubusercontent.com/istio/istio/release-1.32/samples/addons/kiali.yaml
+
 ---
 apiVersion: v1
 kind: ConfigMap

@@ -43,6 +43,7 @@ spec:
   serverStartPolicy: IfNeeded    
 
   configuration:
+    introspectorJobActiveDeadlineSeconds: 600
     initializeDomainOnPV:
       domain:
         createIfNotExists: Domain
@@ -53,7 +54,7 @@ spec:
         metadata:
           name: ngeteh-gpmsystem-weblogic-shared-pvc
         spec:
-          storageClassName: longhorn-rwx
+          storageClassName: seaweedfs-storage
           resources:
             requests:
               storage: 2Gi
@@ -94,7 +95,7 @@ metadata:
     weblogic.domainUID: ngeteh-gpmsystem
 spec:
   parentRefs:
-  - name: weblogic-gateway
+  - name: ngeteh-weblogic-gateway
     namespace: weblogic-operator
   rules:
   - matches:
