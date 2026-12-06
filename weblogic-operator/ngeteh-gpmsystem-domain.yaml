@@ -73,7 +73,7 @@ spec:
         memory: "512Mi"
     env:
       - name: JAVA_OPTIONS
-        value: "-Dweblogic.StdoutDebugEnabled=false -Dweblogic.security.SSL.ignoreHostnameVerification=true -Dweblogic.security.TrustKeyStore=DemoTrust -Dweblogic.debug.DebugManagementServicesResource=true"
+        value: "-Dweblogic.StdoutDebugEnabled=false -Dweblogic.security.SSL.ignoreHostnameVerification=true -Dweblogic.security.TrustKeyStore=DemoTrust -Dweblogic.debug.DebugManagementServicesResource=true -Dweblogic.store.StoreLockingEnabled=false -Dweblogic.utils.io.chunkpool.ChunkPoolSize=0"
       - name: USER_MEM_ARGS
         value: "-Djava.security.egd=file:/dev/./urandom -Xms256m -Xmx512m"
 
